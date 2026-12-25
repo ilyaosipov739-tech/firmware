@@ -899,7 +899,7 @@ static void mj_attackMenu(int targetIndex) {
     options = {
         {"Inject String", [&]() { mj_attackString(targetIndex); }},
         {"DuckyScript",   [&]() { mj_attackDucky(targetIndex); } },
-        {"Back",          [=]() { /* return */ }                 },
+        {"Takaisin",          [=]() { /* return */ }                 },
     };
 
     String title = String("[") + mj_getTypeLabel(target.type) + "] " + mj_formatAddr(target);
@@ -922,7 +922,7 @@ static void mj_targetListMenu() {
             options.push_back({label.c_str(), [idx]() { mj_attackMenu(idx); }});
         }
         options.push_back({"Rescan", [&]() { mj_scan(); }});
-        options.push_back({"Back", [&]() { inList = false; }});
+        options.push_back({"Takaisin", [&]() { inList = false; }});
 
         loopOptions(options, MENU_TYPE_SUBMENU, "Targets");
         if (returnToMenu) return;
@@ -949,7 +949,7 @@ void nrf_mousejack() {
              }
          }                                             },
         {"View Targets", [=]() { mj_targetListMenu(); }},
-        {"Main Menu",    [=]() { returnToMenu = true; }},
+        {"Paavalikko",    [=]() { returnToMenu = true; }},
     };
 
     loopOptions(options, MENU_TYPE_SUBMENU, "MouseJack");

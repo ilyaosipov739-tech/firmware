@@ -85,7 +85,7 @@ void custom_qrcode_menu() {
         {"Display",      display_custom_qrcode  },
         {"Save&Display", save_and_display_qrcode},
         {"Remove",       remove_custom_qrcode   },
-        {"Back",         qrcode_menu            }
+        {"Takaisin",         qrcode_menu            }
     };
     loopOptions(options);
 }

@@ -24,15 +24,15 @@ void ConfigMenu::optionsMenu() {
         }
 
         std::vector<Option> localOptions = {
-            {"Display & UI",  [this]() { displayUIMenu(); }},
+            {"Naytto ja ulkoasu",  [this]() { displayUIMenu(); }},
 #ifdef HAS_RGB_LED
             {"LED Config",    [this]() { ledMenu(); }      },
 #endif
 #if !defined(LITE_VERSION)
-            {"Audio Config",  [this]() { audioMenu(); }    },
+            {"Aaniasetukset",  [this]() { audioMenu(); }    },
 #endif
-            {"System Config", [this]() { systemMenu(); }   },
-            {"Power",         [this]() { powerMenu(); }    },
+            {"Jarjestelma", [this]() { systemMenu(); }   },
+            {"Virta",         [this]() { powerMenu(); }    },
         };
 
 #if !defined(LITE_VERSION)
@@ -45,8 +45,8 @@ void ConfigMenu::optionsMenu() {
             localOptions.push_back({"Dev Mode", [this]() { devMenu(); }});
         }
 
-        localOptions.push_back({"About", showDeviceInfo});
-        localOptions.push_back({"Main Menu", []() {}});
+        localOptions.push_back({"Tietoja", showDeviceInfo});
+        localOptions.push_back({"Paavalikko", []() {}});
 
         int selected = loopOptions(localOptions, MENU_TYPE_SUBMENU, "Config");
 
@@ -63,16 +63,16 @@ void ConfigMenu::optionsMenu() {
 void ConfigMenu::displayUIMenu() {
     while (true) {
         std::vector<Option> localOptions = {
-            {"Brightness",  [this]() { setBrightnessMenu(); }               },
-            {"Dim Time",    [this]() { setDimmerTimeMenu(); }               },
-            {"Orientation", [this]() { lambdaHelper(gsetRotation, true)(); }},
+            {"Kirkkaus",  [this]() { setBrightnessMenu(); }               },
+            {"Himmennysaika",    [this]() { setDimmerTimeMenu(); }               },
+            {"Nayton suunta", [this]() { lambdaHelper(gsetRotation, true)(); }},
             {"Menu Layout", [this]() { setMainMenuStyleMenu(); }            },
-            {"UI Color",    [this]() { setUIColor(); }                      },
-            {"UI Theme",    [this]() { setTheme(); }                        },
+            {"Varit",    [this]() { setUIColor(); }                      },
+            {"Teema",    [this]() { setTheme(); }                        },
 #if defined(HAS_RESISTIVE_TOUCH)
             {"Calibrate Touch", []() { calibrateTouch(); }                  },
 #endif
-            {"Back",        []() {}                                         },
+            {"Takaisin",        []() {}                                         },
         };
 
         int selected = loopOptions(localOptions, MENU_TYPE_SUBMENU, "Display & UI");
@@ -91,17 +91,17 @@ void ConfigMenu::displayUIMenu() {
 void ConfigMenu::ledMenu() {
     while (true) {
         std::vector<Option> localOptions = {
-            {"LED Color",
+            {"LED-vari",
              [this]() {
                  beginLed();
                  setLedColorConfig();
              }                                                                            },
-            {"LED Effect",
+            {"LED-efekti",
              [this]() {
                  beginLed();
                  setLedEffectConfig();
              }                                                                            },
-            {"LED Brightness",
+            {"LED-kirkkaus",
              [this]() {
                  beginLed();
                  setLedBrightnessConfig();
@@ -112,7 +112,7 @@ void ConfigMenu::ledMenu() {
                  bruceConfig.ledBlinkEnabled = !bruceConfig.ledBlinkEnabled;
                  bruceConfig.saveFile();
              }                                                                            },
-            {"Back",                                                               []() {}},
+            {"Takaisin",                                                               []() {}},
         };
 
         int selected = loopOptions(localOptions, MENU_TYPE_SUBMENU, "LED Config");
@@ -141,7 +141,7 @@ void ConfigMenu::audioMenu() {
             {"Sound Volume",                                                [this]() { setSoundVolume(); }},
 #endif  //  HAS_SPEAKER
 #endif  //  LITE_VERSION
-            {"Back",                                                        []() {}                       },
+            {"Takaisin",                                                        []() {}                       },
         };
 
         int selected = loopOptions(localOptions, MENU_TYPE_SUBMENU, "Audio Config");
@@ -173,10 +173,10 @@ void ConfigMenu::systemMenu() {
              }                                                                                                           },
             {"Startup App",                                                         [this]() { setStartupApp(); }        },
             {"Hide/Show Apps",                                                      [this]() { mainMenu.hideAppsMenu(); }},
-            {"Clock",                                                               [this]() { setClock(); }             },
+            {"Kello",                                                               [this]() { setClock(); }             },
             {String("Keyboard Language: ") + bruceConfig.keyboardLang,              [this]() { setKeyboardLanguage(); }  },
             {"Advanced",                                                            [this]() { advancedMenu(); }         },
-            {"Back",                                                                []() {}                              },
+            {"Takaisin",                                                                []() {}                              },
         };
 
         int selected = loopOptions(localOptions, MENU_TYPE_SUBMENU, "System Config");
@@ -224,7 +224,7 @@ void ConfigMenu::advancedMenu() {
                  }
                  // If cancelled, loop continues and menu rebuilds
              }                                                     },
-            {"Back",            []() {}                            },
+            {"Takaisin",            []() {}                            },
         };
 
         int selected = loopOptions(localOptions, MENU_TYPE_SUBMENU, "Advanced");
@@ -242,9 +242,9 @@ void ConfigMenu::powerMenu() {
     while (true) {
         std::vector<Option> localOptions = {
             {"Deep Sleep", goToDeepSleep          },
-            {"Sleep",      setSleepMode           },
-            {"Restart",    []() { ESP.restart(); }},
-            {"Power Off",
+            {"Lepotila",      setSleepMode           },
+            {"Kaynnista uudelleen",    []() { ESP.restart(); }},
+            {"Sammuta",
              []() {
                  // Confirmation dialog for power off
                  drawMainBorder(true);
@@ -252,7 +252,7 @@ void ConfigMenu::powerMenu() {
 
                  if (choice == 1) { powerOff(); }
              }                                    },
-            {"Back",       []() {}                },
+            {"Takaisin",       []() {}                },
         };
 
         int selected = loopOptions(localOptions, MENU_TYPE_SUBMENU, "Power Menu");
@@ -273,7 +273,7 @@ void ConfigMenu::devMenu() {
             {"Serial use USB",  [this]() { switchToUSBSerial(); }          },
             {"Serial use UART", [this]() { switchToUARTSerial(); }         },
             {"Disable DevMode", [this]() { bruceConfig.setDevMode(false); }},
-            {"Back",            []() {}                                    },
+            {"Takaisin",            []() {}                                    },
         };
 
         int selected = loopOptions(localOptions, MENU_TYPE_SUBMENU, "Dev Mode");
@@ -320,7 +320,7 @@ void ConfigMenu::pinsMenu() {
 #endif
             //{"Serial use USB",  [this]() { switchToUSBSerial(); }                       },
             //{"Serial use UART", [this]() { switchToUARTSerial(); }                      },
-            {"Back",           []() {}                                                  },
+            {"Takaisin",           []() {}                                                  },
         };
 
         int selected = loopOptions(localOptions, MENU_TYPE_SUBMENU, "Pins Setup");

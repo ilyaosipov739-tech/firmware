@@ -14,11 +14,11 @@
 
 void OthersMenu::optionsMenu() {
     options = {
-        {"QRCodes",      qrcode_menu                  },
+        {"QR-koodit",      qrcode_menu                  },
         {"Megalodon",    shark_setup                  },
 
 #if defined(HAS_MICROPHONE)
-        {"Microphone",   [this]() { micMenu(); }      }, //@deveclipse
+        {"Mikrofoni",   [this]() { micMenu(); }      }, //@deveclipse
 #endif
 
 // New consolidated BadUSB & HID submenu
@@ -49,7 +49,7 @@ void OthersMenu::badUsbHidMenu() {
         {"USB U2F",      u2f_setup                                },
 #endif
 
-        {"Back",         [this]() { optionsMenu(); }              },
+        {"Takaisin",         [this]() { optionsMenu(); }              },
     };
 
     loopOptions(options, MENU_TYPE_SUBMENU, "BadUSB & HID");
@@ -61,7 +61,7 @@ void OthersMenu::micMenu() {
         {"Spectrum", mic_test                   },
         {"Record",   mic_record_app             },
 #endif
-        {"Back",     [this]() { optionsMenu(); }},
+        {"Takaisin",     [this]() { optionsMenu(); }},
     };
 
     loopOptions(options, MENU_TYPE_SUBMENU, "Microphone");

@@ -124,7 +124,7 @@ File FileSharing::selectFile() {
     setupSdCard();
     if (sdcardMounted) {
         options = {
-            {"SD Card",  [&]() { fs = &SD; }      },
+            {"SD-kortti",  [&]() { fs = &SD; }      },
             {"LittleFS", [&]() { fs = &LittleFS; }},
         };
         loopOptions(options);

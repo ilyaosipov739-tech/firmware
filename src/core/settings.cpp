@@ -365,8 +365,8 @@ bool setCustomUIColorMenu() {
             {"Primary",    [=]() { setCustomUIColorChoiceMenu(1); }},
             {"Secondary",  [=]() { setCustomUIColorChoiceMenu(2); }},
             {"Background", [=]() { setCustomUIColorChoiceMenu(3); }},
-            {"Save",       [=]() {}                                },
-            {"Cancel",     [=]() {}                                }
+            {"Tallenna",       [=]() {}                                },
+            {"Peruuta",     [=]() {}                                }
         };
 
         int selectedOption = loopOptions(options);
@@ -384,7 +384,7 @@ void setCustomUIColorChoiceMenu(int colorType) {
             {"Red Channel",   [=]() { setCustomUIColorSettingMenuR(colorType); }},
             {"Green Channel", [=]() { setCustomUIColorSettingMenuG(colorType); }},
             {"Blue Channel",  [=]() { setCustomUIColorSettingMenuB(colorType); }},
-            {"Back",          [=]() {}                                          }
+            {"Takaisin",          [=]() {}                                          }
         };
 
         int selectedOption = loopOptions(options);
@@ -589,7 +589,7 @@ void removeEvilWifiMenu() {
         options.push_back({wifi_name.c_str(), [wifi_name]() { bruceConfig.removeEvilWifiName(wifi_name); }});
     }
 
-    options.push_back({"Cancel", [=]() { backToMenu(); }});
+    options.push_back({"Peruuta", [=]() { backToMenu(); }});
 
     loopOptions(options);
 }
@@ -1559,7 +1559,7 @@ RELOAD:
         {String("CE/GDO0=" + String(points.io0)).c_str(), [&]() { opt = 5; }},
         {String("NC/GDO2=" + String(points.io2)).c_str(), [&]() { opt = 6; }},
         {"Save Config", [&]() { opt = 7; }, changed},
-        {"Main Menu", [&]() { opt = 0; }},
+        {"Paavalikko", [&]() { opt = 0; }},
     };
 
     loopOptions(options);
@@ -1610,7 +1610,7 @@ RELOAD:
         {String("RX = " + String(points.rx)).c_str(), [&]() { opt = 1; }},
         {String("TX = " + String(points.tx)).c_str(), [&]() { opt = 2; }},
         {"Save Config", [&]() { opt = 7; }, changed},
-        {"Main Menu", [&]() { opt = 0; }},
+        {"Paavalikko", [&]() { opt = 0; }},
     };
 
     loopOptions(options);
@@ -1662,7 +1662,7 @@ RELOAD:
         {String("SDA = " + String(points.sda)).c_str(), [&]() { opt = 1; }},
         {String("SCL = " + String(points.scl)).c_str(), [&]() { opt = 2; }},
         {"Save Config", [&]() { opt = 7; }, changed},
-        {"Main Menu", [&]() { opt = 0; }},
+        {"Paavalikko", [&]() { opt = 0; }},
     };
 
     loopOptions(options);
@@ -1707,7 +1707,7 @@ RELOAD:
         {String("DOUT=" + String(points.dout)).c_str(), [&]() { opt = 3; }},
         {String("MCLK=" + String(points.mclk)).c_str(), [&]() { opt = 4; }},
         {"Save Config", [&]() { opt = 7; }, changed},
-        {"Main Menu", [&]() { opt = 0; }},
+        {"Paavalikko", [&]() { opt = 0; }},
     };
 
     loopOptions(options);
@@ -1760,7 +1760,7 @@ RELOAD:
             {String("WS  =" + String(points.ws)).c_str(), [&]() { opt = 3; }},
             {String("DATA=" + String(points.data)).c_str(), [&]() { opt = 4; }},
             {"Save Config", [&]() { opt = 7; }, changed},
-            {"Main Menu", [&]() { opt = 0; }},
+            {"Paavalikko", [&]() { opt = 0; }},
         };
     }
 
@@ -1846,7 +1846,7 @@ void setTheme() {
              bruceConfig.saveFile();
              fs = nullptr;
          }                                     },
-        {"Main Menu", [&]() { fs = nullptr; }  }
+        {"Paavalikko", [&]() { fs = nullptr; }  }
     };
     if (setupSdCard()) {
         options.insert(options.begin(), {"SD Card", [&]() { fs = &SD; }});

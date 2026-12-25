@@ -298,7 +298,7 @@ class ProtoPirate {
             if (hasButton) buttonLabel = String(button) + " (" + buttonName(entry, button) + ")";
             int action = choose(
                 entry.name + " / Emulate",
-                {"Back",
+                {"Takaisin",
                  "Encode + transmit",
                  "Next counter: " + (hasCounter ? String(next()) : String("unavailable")),
                  "Button: " + buttonLabel,

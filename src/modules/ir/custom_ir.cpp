@@ -54,7 +54,7 @@ void selectRecentIrMenu() {
                                selected_code = recent_ircode;
                            }});
     }
-    options.push_back({"Main Menu", [&]() { exit = true; }});
+    options.push_back({"Paavalikko", [&]() { exit = true; }});
 
     int idx = 0;
     while (1) {
@@ -721,7 +721,7 @@ bool chooseCmdIrFile(FS *fs, const String &filepath) {
                                }});
         }
     }
-    options.push_back({"Main Menu", [&]() {
+    options.push_back({"Paavalikko", [&]() {
                            actionTaken = true;
                            exit = true;
                            goToMainMenu = true;

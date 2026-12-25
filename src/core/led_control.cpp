@@ -461,7 +461,7 @@ void setCustomColorMenu() {
             {"Red Channel",   setCustomColorSettingMenuR},
             {"Green Channel", setCustomColorSettingMenuG},
             {"Blue Channel",  setCustomColorSettingMenuB},
-            {"Back",          [=]() {}                  },
+            {"Takaisin",          [=]() {}                  },
         };
 
         int selectedOption = loopOptions(options);

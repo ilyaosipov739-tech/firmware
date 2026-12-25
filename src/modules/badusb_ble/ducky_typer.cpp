@@ -331,7 +331,7 @@ static const KeyboardMenuKey navigationMenuKeys[] PROGMEM = {
     {"Page Up",     KEY_PAGE_UP    },
     {"Page Down",   KEY_PAGE_DOWN  },
     {"Insert",      KEY_INSERT     },
-    {"Delete",      KEY_DELETE     },
+    {"Poista",      KEY_DELETE     },
 };
 
 static const KeyboardMenuKey specialMenuKeys[] PROGMEM = {
@@ -497,7 +497,7 @@ static void openKeySection(
             );
         }
 
-        sectionOptions.push_back({"Back", []() {}});
+        sectionOptions.push_back({"Takaisin", []() {}});
 
         int selected = loopOptions(sectionOptions, MENU_TYPE_REGULAR, title, index);
         if (selected < 0 || selected == static_cast<int>(keyCount)) break;
@@ -770,10 +770,10 @@ void ducky_setup(HIDInterface *&hid, bool ble) {
     options = {};
 
     if (setupSdCard()) {
-        options.push_back({"SD Card", [&]() { fs = &SD; }});
+        options.push_back({"SD-kortti", [&]() { fs = &SD; }});
     }
     options.push_back({"LittleFS", [&]() { fs = &LittleFS; }});
-    options.push_back({"Main Menu", [&]() { fs = nullptr; }});
+    options.push_back({"Paavalikko", [&]() { fs = nullptr; }});
 
     loopOptions(options);
 

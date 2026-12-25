@@ -685,11 +685,11 @@ String loopSD(FS &fs, bool filePicker, const String &allowed_ext, String rootPat
         if (isBack) {
             if (longPressDetected) {
                 options = {
-                    {"New Folder", [=, &fs]() { createFolder(fs, Folder); }},
+                    {"Uusi kansio", [=, &fs]() { createFolder(fs, Folder); }},
                 };
-                if (fileToCopy != "") options.push_back({"Paste", [=, &fs]() { pasteFile(fs, Folder); }});
+                if (fileToCopy != "") options.push_back({"Liita", [=, &fs]() { pasteFile(fs, Folder); }});
                 options.push_back({"Close Menu", [&]() { yield(); }});
-                options.push_back({"Main Menu", [&]() { exit = true; }});
+                options.push_back({"Paavalikko", [&]() { exit = true; }});
                 loopOptions(options);
                 tft.drawRoundRect(5, 5, tftWidth - 10, tftHeight - 10, 5, bruceConfig.priColor);
                 reload = true;
@@ -699,14 +699,14 @@ String loopSD(FS &fs, bool filePicker, const String &allowed_ext, String rootPat
         } else if (isFolder) {
             if (longPressDetected) {
                 options = {
-                    {"New Folder", [=, &fs]() { createFolder(fs, Folder); }},
-                    {"Rename",
+                    {"Uusi kansio", [=, &fs]() { createFolder(fs, Folder); }},
+                    {"Nimea uudelleen",
                      [=, &fs]() {
                          renameFile(fs, Folder + fileList[index].filename, fileList[index].filename);
                      }},
-                    {"Delete", [=, &fs]() { deleteFromSd(fs, Folder + "/" + fileList[index].filename); }},
+                    {"Poista", [=, &fs]() { deleteFromSd(fs, Folder + "/" + fileList[index].filename); }},
                     {"Close Menu", [&]() { yield(); }},
-                    {"Main Menu", [&]() { exit = true; }},
+                    {"Paavalikko", [&]() { exit = true; }},
                 };
                 loopOptions(options);
                 tft.drawRoundRect(5, 5, tftWidth - 10, tftHeight - 10, 5, bruceConfig.priColor);
@@ -724,14 +724,14 @@ String loopSD(FS &fs, bool filePicker, const String &allowed_ext, String rootPat
             sdOptions.clear(); // its parallel display list too
 
             options = {
-                {"View File",  [=, &fs]() { viewFile(fs, filepath); }            },
-                {"File Info",  [=, &fs]() { fileInfo(fs, filepath); }            },
-                {"Rename",     [=, &fs]() { renameFile(fs, filepath, filename); }},
-                {"Copy",       [=, &fs]() { copyFile(fs, filepath); }            },
-                {"Delete",     [=, &fs]() { deleteFromSd(fs, filepath); }        },
-                {"New Folder", [=, &fs]() { createFolder(fs, Folder); }          },
+                {"Nayta tiedosto",  [=, &fs]() { viewFile(fs, filepath); }            },
+                {"Tiedoston tiedot",  [=, &fs]() { fileInfo(fs, filepath); }            },
+                {"Nimea uudelleen",     [=, &fs]() { renameFile(fs, filepath, filename); }},
+                {"Kopioi",       [=, &fs]() { copyFile(fs, filepath); }            },
+                {"Poista",     [=, &fs]() { deleteFromSd(fs, filepath); }        },
+                {"Uusi kansio", [=, &fs]() { createFolder(fs, Folder); }          },
             };
-            if (fileToCopy != "") options.push_back({"Paste", [=, &fs]() { pasteFile(fs, Folder); }});
+            if (fileToCopy != "") options.push_back({"Liita", [=, &fs]() { pasteFile(fs, Folder); }});
             if (&fs == &SD)
                 options.push_back({"Copy->LittleFS", [=]() { copyToFs(SD, LittleFS, filepath); }});
             if (&fs == &LittleFS && sdcardMounted)
@@ -862,7 +862,7 @@ String loopSD(FS &fs, bool filePicker, const String &allowed_ext, String rootPat
                                    }});
             }
             options.push_back({"Close Menu", [&]() { yield(); }});
-            options.push_back({"Main Menu", [&]() { exit = true; }});
+            options.push_back({"Paavalikko", [&]() { exit = true; }});
             loopOptions(options);
             tft.drawRoundRect(5, 5, tftWidth - 10, tftHeight - 10, 5, bruceConfig.priColor);
             reload = true;

@@ -53,16 +53,16 @@ void WifiMenu::optionsMenu() {
     // User can navigate menu normally even with WebUI active
     if (!WiFi.isConnected() && !WiFi.AP.started()) {
         options = {
-            {"Connect to Wifi", lambdaHelper(wifiConnectMenu, WIFI_STA)},
-            {"Start WiFi AP", [=]() {
+            {"Yhdista WiFiin", lambdaHelper(wifiConnectMenu, WIFI_STA)},
+            {"Kaynnista tukiasema", [=]() {
                  wifiConnectMenu(WIFI_AP);
                  displayInfo("pwd: " + bruceConfig.wifiAp.pwd, true);
              }},
         };
     }
-    if (WiFi.getMode() != WIFI_MODE_NULL) { options.push_back({"Turn Off WiFi", wifiDisconnect}); }
+    if (WiFi.getMode() != WIFI_MODE_NULL) { options.push_back({"Sammuta WiFi", wifiDisconnect}); }
     if (WiFi.getMode() & WIFI_MODE_STA && WiFi.isConnected()) {
-        options.push_back({"AP info", displayAPInfo});
+        options.push_back({"Tukiaseman tiedot", displayAPInfo});
     }
     options.push_back({"Wifi Atks", wifi_atk_menu});
     options.push_back({"Evil Portal", [=]() {
@@ -86,7 +86,7 @@ void WifiMenu::optionsMenu() {
 #if defined(CONFIG_IDF_TARGET_ESP32S3) && !defined(BRUCE_NO_SDR_JAMMER)
     options.push_back({"SDR", sdr_menu});
 #endif
-    options.push_back({"Scan Hosts", [=]() {
+    options.push_back({"Etsi laitteet", [=]() {
                            bool doScan = true;
                            if (!WiFi.isConnected()) doScan = wifiConnectMenu();
 
@@ -109,7 +109,7 @@ void WifiMenu::optionsMenu() {
     options.push_back({"WiFi Pass Recovery", wifi_recover_menu});
 #endif
 
-    options.push_back({"Config", [this]() { configMenu(); }});
+    options.push_back({"Asetukset", [this]() { configMenu(); }});
 
     addOptionToMainMenu();
 
@@ -121,7 +121,7 @@ void WifiMenu::optionsMenu() {
 void WifiMenu::configMenu() {
     std::vector<Option> wifiOptions;
 
-    wifiOptions.push_back({"Change MAC", wifiMACMenu});
+    wifiOptions.push_back({"Vaihda MAC", wifiMACMenu});
     wifiOptions.push_back({"Add Evil Wifi", addEvilWifiMenu});
     wifiOptions.push_back({"Remove Evil Wifi", removeEvilWifiMenu});
     wifiOptions.push_back({bruceConfig.TerminalLog ? "SSH/Telnet Log OFF" : "SSH/Telnet Log ON", [this]() {
@@ -140,7 +140,7 @@ void WifiMenu::configMenu() {
                                evilOptions.push_back({"Rename /ssid", setEvilEndpointSsid});
                                evilOptions.push_back({"Allow /ssid access", setEvilAllowSetSsid});
                                evilOptions.push_back({"Display endpoints", setEvilAllowEndpointDisplay});
-                               evilOptions.push_back({"Back", [this]() { configMenu(); }});
+                               evilOptions.push_back({"Takaisin", [this]() { configMenu(); }});
                                loopOptions(evilOptions, MENU_TYPE_SUBMENU, "Evil Wifi Settings");
                            }});
 
@@ -157,7 +157,7 @@ void WifiMenu::configMenu() {
 
         wifiOptions.push_back(opt);
     }
-    wifiOptions.push_back({"Back", [this]() { optionsMenu(); }});
+    wifiOptions.push_back({"Takaisin", [this]() { optionsMenu(); }});
     loopOptions(wifiOptions, MENU_TYPE_SUBMENU, "WiFi Config");
 }
 

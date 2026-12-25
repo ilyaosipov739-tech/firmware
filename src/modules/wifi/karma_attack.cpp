@@ -1886,7 +1886,7 @@ bool selectPortalTemplate(bool isInitialSetup) {
              FS *fs = nullptr;
              if (getFsStorage(fs) && fs == &SD) {
                  directOptions.push_back(
-                     {"SD Card", [=]() {
+                     {"SD-kortti", [=]() {
                           drawMainBorderWithTitle("BROWSE SD");
                           String templateFile = loopSD(SD, true, "HTML", "/");
                           if (templateFile.length() > 0) {
@@ -1961,7 +1961,7 @@ bool selectPortalTemplate(bool isInitialSetup) {
                   }}
              );
 
-             directOptions.push_back({"Back", [=]() {}});
+             directOptions.push_back({"Takaisin", [=]() {}});
              loopOptions(directOptions);
              drawMainBorderWithTitle("SELECT TEMPLATE");
          }}
@@ -2891,11 +2891,11 @@ void karma_setup() {
                                   {"1000ms", [&]() { hop_interval = 1000; }},
                                   {"2000ms", [&]() { hop_interval = 2000; }},
                                   {"3000ms", [&]() { hop_interval = 3000; }},
-                                  {"Back", [&]() {}}
+                                  {"Takaisin", [&]() {}}
                               };
                               loopOptions(intervalOptions);
                           }},
-                         {"Back", [&]() {}}
+                         {"Takaisin", [&]() {}}
                      };
                      loopOptions(channelOptions);
                  }                                    },
@@ -2953,7 +2953,7 @@ void karma_setup() {
                               );
                               delay(1000);
                           }},
-                         {"Back", [&]() {}}
+                         {"Takaisin", [&]() {}}
                      };
                      loopOptions(attackOptions);
                  }                                     },
@@ -3028,11 +3028,11 @@ void karma_setup() {
                                        displayTextLine("Speed: Slow");
                                        delay(1000);
                                    }},
-                                  {"Back", [&]() {}}
+                                  {"Takaisin", [&]() {}}
                               };
                               loopOptions(speedOptions);
                           }},
-                         {"Back", [&]() {}}
+                         {"Takaisin", [&]() {}}
                      };
                      loopOptions(dbOptions);
                  }},
@@ -3074,7 +3074,7 @@ void karma_setup() {
                                                      screenNeedsRedraw = true;
                                                  }});
                      }
-                     karmaOptions.push_back({"Back", [&]() {}});
+                     karmaOptions.push_back({"Takaisin", [&]() {}});
                      loopOptions(karmaOptions);
                      screenNeedsRedraw = true;
                  }                                    },
@@ -3124,7 +3124,7 @@ void karma_setup() {
                               );
                               delay(1000);
                           }},
-                         {"Back", [&]() {}}
+                         {"Takaisin", [&]() {}}
                      };
                      loopOptions(strategyOptions);
                  }                                    },
@@ -3172,7 +3172,7 @@ void karma_setup() {
                                                               displayTextLine("Speed: Slow");
                                                               delay(1000);
                                                           }},
-                                                         {"Back", [&]() {}}
+                                                         {"Takaisin", [&]() {}}
                                                      };
                                                      loopOptions(speedOptions);
                                                  }});
@@ -3212,7 +3212,7 @@ void karma_setup() {
                               }
                           }}
                      );
-                     broadcastOptions.push_back({"Back", [&]() {}});
+                     broadcastOptions.push_back({"Takaisin", [&]() {}});
                      loopOptions(broadcastOptions);
                  }                   },
 
@@ -3239,7 +3239,7 @@ void karma_setup() {
                                   delay(1000);
                               }
                           }},
-                         {"Back", [&]() {}}
+                         {"Takaisin", [&]() {}}
                      };
                      loopOptions(viewOptions);
                  }                   },
