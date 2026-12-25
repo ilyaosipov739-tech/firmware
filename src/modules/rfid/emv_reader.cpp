@@ -216,8 +216,8 @@ void EMVReader::displayCard(const emv::Card &card) {
     area.fromString(cardText(card));
     area.show(true);
     options = {
-        {"Tallenna", [this, card]() { saveCard(card); }},
-        {"Poistu", []() {}}
+        {"Hozon", [this, card]() { saveCard(card); }},
+        {"Shuryo", []() {}}
     };
     loopOptions(options);
     options.clear();

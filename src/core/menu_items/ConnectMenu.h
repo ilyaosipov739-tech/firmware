@@ -5,7 +5,7 @@
 
 class ConnectMenu : public MenuItemInterface {
 public:
-    ConnectMenu() : MenuItemInterface("Yhdista") {}
+    ConnectMenu() : MenuItemInterface("Setsuzoku") {}
 
     void optionsMenu(void);
     void drawIcon(float scale);

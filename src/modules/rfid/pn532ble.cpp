@@ -86,7 +86,7 @@ void Pn532ble::selectMode() {
         };
     }
     options.push_back({"Load Dump", [this]() { loadDumpMenu(); }});
-    options.push_back({"Takaisin", [this]() { setMode(STANDBY_MODE); }});
+    options.push_back({"Modoru", [this]() { setMode(STANDBY_MODE); }});
 
     loopOptions(options);
 }
@@ -101,7 +101,7 @@ void Pn532ble::scanTagMenu() {
         options.push_back({"Scan EM4100", [this]() { setMode(LF_EM4100_SCAN_MODE); }});
     }
 
-    options.push_back({"Takaisin", [this]() { selectMode(); }});
+    options.push_back({"Modoru", [this]() { selectMode(); }});
 
     loopOptions(options);
 }
@@ -117,7 +117,7 @@ void Pn532ble::readTagMenu() {
         options.push_back({"Read EM4100", [this]() { setMode(LF_EM4100_SCAN_MODE); }});
     }
 
-    options.push_back({"Takaisin", [this]() { selectMode(); }});
+    options.push_back({"Modoru", [this]() { selectMode(); }});
 
     loopOptions(options);
 }
@@ -137,7 +137,7 @@ void Pn532ble::writeDumpMenu() {
         options.push_back({"Write ISO15693", [this]() { setMode(HF_ISO15693_WRITE_MODE); }});
     }
 
-    options.push_back({"Takaisin", [this]() { selectMode(); }});
+    options.push_back({"Modoru", [this]() { selectMode(); }});
 
     loopOptions(options);
 }
@@ -180,7 +180,7 @@ void Pn532ble::saveDumpMenu() {
                            }});
     }
 
-    options.push_back({"Takaisin", [this]() { selectMode(); }});
+    options.push_back({"Modoru", [this]() { selectMode(); }});
     loopOptions(options);
 }
 
@@ -189,7 +189,7 @@ void Pn532ble::loadDumpMenu() {
         {"Load MFC",      [this]() { setMode(HF_MF_LOAD_DUMP_MODE); }      },
         {"Load MFU",      [this]() { setMode(HF_MFU_LOAD_DUMP_MODE); }     },
         {"Load ISO15693", [this]() { setMode(HF_ISO15693_LOAD_DUMP_MODE); }},
-        {"Takaisin",          [this]() { selectMode(); }                       },
+        {"Modoru",          [this]() { selectMode(); }                       },
     };
 
     loopOptions(options);
@@ -204,7 +204,7 @@ void Pn532ble::loadNdefEmulateMenu() {
         {"Phone Call",  [&]() { prefix = "tel:"; }                  },
         {"Send Email",  [&]() { prefix = "mailto:"; }               },
         {"Custom",      [&]() { prefix = ""; }                      },
-        {"Takaisin",        [&]() { selectMode(); }                     },
+        {"Modoru",        [&]() { selectMode(); }                     },
     };
     delay(200);
     loopOptions(options);

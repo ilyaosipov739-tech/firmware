@@ -724,7 +724,7 @@ void netcutTrollTimingMenu() {
                                s_trollOnlineMs = onSec * 1000;
                                done = true;
                            }});
-        options.push_back({"Peruuta", [&done]() { done = true; }});
+        options.push_back({"Kyanseru", [&done]() { done = true; }});
 
         String title = "Troll: OFF=" + String(offSec) + "s ON=" + String(onSec) + "s";
         loopOptions(options, MENU_TYPE_SUBMENU, title.c_str());

@@ -256,7 +256,7 @@ void loadFacesAndNames() {
     };
     if (setupSdCard()) {
         look_for_file = true;
-        options.push_back({"SD-kortti", [&]() {
+        options.push_back({"SD kado", [&]() {
                                fs = &SD;
                                look_for_file = true;
                            }});

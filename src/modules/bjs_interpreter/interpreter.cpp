@@ -176,7 +176,7 @@ void run_bjs_script() {
     setupSdCard();
     if (sdcardMounted) {
         options = {
-            {"SD-kortti",  [&]() { fs = &SD; }      },
+            {"SD kado",  [&]() { fs = &SD; }      },
             {"LittleFS", [&]() { fs = &LittleFS; }},
         };
         loopOptions(options);

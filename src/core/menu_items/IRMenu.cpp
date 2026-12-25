@@ -21,7 +21,7 @@ void IRMenu::optionsMenu() {
 #if !defined(LITE_VERSION)
         {"IR Jammer", startIrJammer             }, // Simple frequency-adjustable jammer
 #endif
-        {"Asetukset",    [this]() { configMenu(); }},
+        {"Settei",    [this]() { configMenu(); }},
     };
     addOptionToMainMenu();
 
@@ -39,7 +39,7 @@ void IRMenu::configMenu() {
         {"Ir TX Pin", lambdaHelper(gsetIrTxPin, true)},
         {"Ir RX Pin", lambdaHelper(gsetIrRxPin, true)},
         {"Ir TX Repeats", setIrTxRepeats},
-        {"Takaisin", [this]() { optionsMenu(); }},
+        {"Modoru", [this]() { optionsMenu(); }},
     };
 
     loopOptions(options, MENU_TYPE_SUBMENU, "IR Config");

@@ -5,7 +5,7 @@
 
 class WireToolsMenu : public MenuItemInterface {
 public:
-    WireToolsMenu() : MenuItemInterface("Johtotyokalut") {}
+    WireToolsMenu() : MenuItemInterface("Haisen") {}
 
     void optionsMenu(void);
     void drawIcon(float scale);

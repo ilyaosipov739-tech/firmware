@@ -5,7 +5,7 @@
 
 class ConfigMenu : public MenuItemInterface {
 public:
-    ConfigMenu() : MenuItemInterface("Asetukset") {}
+    ConfigMenu() : MenuItemInterface("Settei") {}
 
     void optionsMenu(void);
     void drawIcon(float scale);

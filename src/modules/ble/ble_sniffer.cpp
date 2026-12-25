@@ -340,7 +340,7 @@ void BLE_Sniffer() {
 void BLE_SnifferMenu() {
     std::vector<Option> snifferOptions;
     snifferOptions.push_back({"Start Sniffer", BLE_Sniffer});
-    snifferOptions.push_back({"Takaisin", []() { returnToMenu = true; }});
+    snifferOptions.push_back({"Modoru", []() { returnToMenu = true; }});
     loopOptions(snifferOptions, MENU_TYPE_SUBMENU, "BLE Sniffer");
 }
 

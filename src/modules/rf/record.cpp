@@ -368,8 +368,8 @@ int rf_raw_record_options(bool saved) {
     int option = 0;
     options = {
         {"Replay", [&]() { option = 1; }},
-        {"Tallenna",   [&]() { option = 2; }},
-        {"Poistu",   [&]() { option = 4; }},
+        {"Hozon",   [&]() { option = 2; }},
+        {"Shuryo",   [&]() { option = 4; }},
     };
     if (saved) {
         options.erase(options.begin() + 1);

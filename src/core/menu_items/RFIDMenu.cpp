@@ -50,7 +50,7 @@ void RFIDMenu::optionsMenu() {
     options.push_back({"PN532 UART", [=]() { PN532KillerTools(); }});
 #endif
 #endif
-    options.push_back({"Asetukset", [this]() { configMenu(); }});
+    options.push_back({"Settei", [this]() { configMenu(); }});
 
 #if !defined(REMOVE_RFID_HW_INTERFACE)
 #ifndef LITE_VERSION
@@ -88,7 +88,7 @@ void RFIDMenu::configMenu() {
         {"RFID Module", setRFIDModuleMenu          },
 #endif
         {"Add MIF Key", addMifareKeyMenu           },
-        {"Takaisin",        [this]() { optionsMenu(); }},
+        {"Modoru",        [this]() { optionsMenu(); }},
     };
 
     loopOptions(options, MENU_TYPE_SUBMENU, "RFID Config");

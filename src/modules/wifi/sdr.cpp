@@ -1262,7 +1262,7 @@ void sdr_menu() {
         opts.push_back({"TX Power", pick_tx_power});
         opts.push_back({"Gain: " + String(s_rx_gain < 0 ? "Auto" : String(s_rx_gain)), pick_rx_gain});
         opts.push_back({"Rate: " + String(rate_hz(s_rate) / 1000000U) + "M", pick_rate});
-        opts.push_back({"Takaisin", [&]() { returnToMenu = true; }});
+        opts.push_back({"Modoru", [&]() { returnToMenu = true; }});
 
         loopOptions(opts, MENU_TYPE_SUBMENU, "SDR");
         if (returnToMenu) break;

@@ -5,7 +5,7 @@
 
 class ScriptsMenu : public MenuItemInterface {
 public:
-    ScriptsMenu() : MenuItemInterface("JS-tulkki") {}
+    ScriptsMenu() : MenuItemInterface("JS jikko") {}
 
     void optionsMenu();
     void drawIcon(float scale);

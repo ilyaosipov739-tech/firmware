@@ -847,7 +847,7 @@ void deauthAllFromScan() {
                                runDeauthAll(targetMAC, ch);
                            }});
     }
-    options.push_back({"Takaisin", []() { returnToMenu = true; }});
+    options.push_back({"Modoru", []() { returnToMenu = true; }});
 
     addOptionToMainMenu();
     loopOptions(options);
@@ -873,7 +873,7 @@ void deauthAllByChannel() {
                                runDeauthAll(broadcast_mac, ch);
                            }});
     }
-    options.push_back({"Takaisin", []() { returnToMenu = true; }});
+    options.push_back({"Modoru", []() { returnToMenu = true; }});
 
     addOptionToMainMenu();
     loopOptions(options);
@@ -885,7 +885,7 @@ void deauthAllMenu() {
     options = {
         {"Select from Scan", [=]() { deauthAllFromScan(); } },
         {"Select Channel",   [=]() { deauthAllByChannel(); }},
-        {"Takaisin",             [=]() { returnToMenu = true; } },
+        {"Modoru",             [=]() { returnToMenu = true; } },
     };
     addOptionToMainMenu();
     loopOptions(options);
@@ -1036,7 +1036,7 @@ void showAPSelectionForClientDeauth() {
                                scanClientsOnAP(targetMAC, ch);
                            }});
     }
-    options.push_back({"Takaisin", []() { returnToMenu = true; }});
+    options.push_back({"Modoru", []() { returnToMenu = true; }});
 
     addOptionToMainMenu();
     loopOptions(options);
@@ -1177,7 +1177,7 @@ void showClientSelectionForDeauth(const std::vector<Host> &clients, uint8_t *tar
 
     options.push_back({"Rescan", [=]() { scanClientsOnAP(targetMAC, channel); }});
 
-    options.push_back({"Takaisin", []() { returnToMenu = true; }});
+    options.push_back({"Modoru", []() { returnToMenu = true; }});
 
     addOptionToMainMenu();
     loopOptions(options);
@@ -1228,7 +1228,7 @@ void showTargetSelection() {
                                stationDeauth(target);
                            }});
     }
-    options.push_back({"Takaisin", []() { returnToMenu = true; }});
+    options.push_back({"Modoru", []() { returnToMenu = true; }});
 
     addOptionToMainMenu();
     loopOptions(options);

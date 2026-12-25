@@ -5,7 +5,7 @@
 
 class FileMenu : public MenuItemInterface {
 public:
-    FileMenu() : MenuItemInterface("Tiedostot") {}
+    FileMenu() : MenuItemInterface("Fairu") {}
 
     void optionsMenu(void);
     void drawIcon(float scale);

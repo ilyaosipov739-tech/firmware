@@ -21,7 +21,7 @@ void EthernetMenu::start_ethernet() {
 
 void EthernetMenu::optionsMenu() {
     options = {
-        {"Etsi laitteet",
+        {"Hosuto kensaku",
          [this]() {
              start_ethernet();
              if (eth != nullptr) {

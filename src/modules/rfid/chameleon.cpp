@@ -274,8 +274,8 @@ void Chameleon::factoryReset() {
     bool proceed = false;
 
     options = {
-        {"Ei",  [&]() { proceed = false; }},
-        {"Kylla", [&]() { proceed = true; } },
+        {"Iie",  [&]() { proceed = false; }},
+        {"Hai", [&]() { proceed = true; } },
     };
     loopOptions(options, MENU_TYPE_SUBMENU, "Proceed with Factory Reset?");
 

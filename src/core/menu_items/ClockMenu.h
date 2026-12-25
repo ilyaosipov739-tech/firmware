@@ -5,7 +5,7 @@
 
 class ClockMenu : public MenuItemInterface {
 public:
-    ClockMenu() : MenuItemInterface("Kello") {}
+    ClockMenu() : MenuItemInterface("Tokei") {}
 
     void optionsMenu(void);
     void showSubMenu(void);

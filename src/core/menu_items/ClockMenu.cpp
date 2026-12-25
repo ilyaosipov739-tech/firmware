@@ -20,9 +20,9 @@ void ClockMenu::optionsMenu() {
 
 void ClockMenu::showSubMenu() {
     options = {
-        {"Ajastin",         [=]() { Timer(); }            },
+        {"Taima",         [=]() { Timer(); }            },
         {"Back to Clock", [=]() {}                      },
-        {"Poistu",          [=]() { returnToMenu = true; }}
+        {"Shuryo",          [=]() { returnToMenu = true; }}
         // Add more options here
     };
 

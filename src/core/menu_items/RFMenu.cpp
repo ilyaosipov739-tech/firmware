@@ -32,7 +32,7 @@ void RFMenu::optionsMenu() {
         {"Bruteforce",      rf_bruteforce             }, // dev_eclipse
         {"Jammer",          [=]() { RFJammer(true); } },
 #endif
-        {"Asetukset",          [this]() { configMenu(); }},
+        {"Settei",          [this]() { configMenu(); }},
     };
     addOptionToMainMenu();
 
@@ -50,7 +50,7 @@ void RFMenu::configMenu() {
         {"RF RX Pin", lambdaHelper(gsetRfRxPin, true)},
         {"RF Module", setRFModuleMenu},
         {"RF Frequency", setRFFreqMenu},
-        {"Takaisin", [this]() { optionsMenu(); }},
+        {"Modoru", [this]() { optionsMenu(); }},
     };
 
     loopOptions(options, MENU_TYPE_SUBMENU, "RF Config");
