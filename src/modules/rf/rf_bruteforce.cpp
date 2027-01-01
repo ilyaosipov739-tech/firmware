@@ -107,7 +107,7 @@ void rf_bruteforce() {
             {"Frequency: " + String(brute_frequency, 2), [&]() { option = 1; }},
             {String("Protocol: ") + proto.name, [&]() { option = 2; }},
             {"Repeats: " + String(brute_repeats), [&]() { option = 3; }},
-            {"Paavalikko", [&]() { option = 5; }},
+            {"\034\101\034\057\034\104\034\101\034\075\034\102\034\105", [&]() { option = 5; }},
         };
         loopOptions(options);
 

@@ -12,7 +12,7 @@
 when using loopfunctions with an option to "Back to Menu", use:
 
 add this option:
-    options.push_back({"Paavalikko", [=]() { backToMenu(); }});
+    options.push_back({"\034\101\034\057\034\104\034\101\034\075\034\102\034\105", [=]() { backToMenu(); }});
 
 while(1) {
     if(returnToMenu) break; // stop this loop and return to the previous loop
@@ -27,7 +27,7 @@ void backToMenu() { returnToMenu = true; }
 
 void addOptionToMainMenu() {
     returnToMenu = false;
-    options.push_back({"Paavalikko", backToMenu});
+    options.push_back({"\034\101\034\057\034\104\034\101\034\075\034\102\034\105", backToMenu});
 }
 
 /***************************************************************************************

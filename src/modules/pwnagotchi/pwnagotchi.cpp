@@ -384,7 +384,7 @@ void brucegotchi_start() {
                 {"Find friends", yield},
                 {"Pwngrid spam", send_pwnagotchi_beacon_main},
                 {channel_status.c_str(), toggle_all_channels},
-                {"Paavalikko", lambdaHelper(set_pwnagotchi_exit, true)},
+                {"\034\101\034\057\034\104\034\101\034\075\034\102\034\105", lambdaHelper(set_pwnagotchi_exit, true)},
             };
             loopOptions(options);
             tft.fillScreen(bruceConfig.bgColor);

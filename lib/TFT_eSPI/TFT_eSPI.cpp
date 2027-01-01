@@ -13,6 +13,7 @@
   Last update by Bodmer 20/03/20
  ****************************************************/
 
+#include "JpGlyphs.h"
 #include "TFT_eSPI.h"
 
 #if defined (ESP32)
@@ -5245,6 +5246,29 @@ int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y)
 int16_t TFT_eSPI::drawChar(uint16_t uniCode, int32_t x, int32_t y, uint8_t font)
 {
   if (_vpOoB || !uniCode) return 0;
+
+  // Japanese glyphs: two bytes (0x1C/0x1D + 0x21..0x7E) fill two 6x8 cells
+  static uint8_t jpLead = 0;
+  if (font == 1) {
+    if (uniCode == 0x1C || uniCode == 0x1D) { jpLead = uniCode; return 6 * textsize; }
+    if (jpLead) {
+      int idx = (jpLead - 0x1C) * 94 + (int)uniCode - 0x21;
+      jpLead = 0;
+      if (idx >= 0 && idx < JP_COUNT) {
+        int32_t left = x - 6 * textsize;
+        int32_t cellW = 12 * textsize, cellH = 8 * textsize;
+        int src = textsize == 1 ? 12 : 16;
+        int dst = textsize == 1 ? 12 : 8 * textsize;
+        const uint16_t *g = textsize == 1 ? jp12[idx] : jp16[idx];
+        if (textcolor != textbgcolor) fillRect(left, y, cellW, cellH, textbgcolor);
+        int32_t ox = left + (cellW - dst) / 2, oy = y + (cellH - dst) / 2;
+        for (int r = 0; r < dst; r++)
+          for (int c = 0; c < dst; c++)
+            if (g[r * src / dst] & (0x8000 >> (c * src / dst))) drawPixel(ox + c, oy + r, textcolor);
+        return 6 * textsize;
+      }
+    }
+  }
 
   if (font==1) {
 #ifdef LOAD_GLCD

@@ -5,7 +5,7 @@
 
 class ConfigMenu : public MenuItemInterface {
 public:
-    ConfigMenu() : MenuItemInterface("Asetukset") {}
+    ConfigMenu() : MenuItemInterface("\034\175\034\140") {}
 
     void optionsMenu(void);
     void drawIcon(float scale);

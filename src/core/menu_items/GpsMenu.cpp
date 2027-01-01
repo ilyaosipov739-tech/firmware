@@ -12,7 +12,7 @@ void GpsMenu::optionsMenu() {
 #if !defined(LITE_VERSION)
         {"GPS Tracker", [=]() { GPSTracker(); }       },
 #endif
-        {"Asetukset",      [this]() { configMenu(); }    },
+        {"\034\175\034\140",      [this]() { configMenu(); }    },
     };
     addOptionToMainMenu();
 
@@ -25,7 +25,7 @@ void GpsMenu::wardrivingMenu() {
         {"Scan WiFi Networks", []() { Wardriving(true, false); }},
         {"Scan BLE Devices",   []() { Wardriving(false, true); }},
         {"Scan Both",          []() { Wardriving(true, true); } },
-        {"Takaisin",               [this]() { optionsMenu(); }      },
+        {"\034\144\034\053",               [this]() { optionsMenu(); }      },
     };
 
     loopOptions(options, MENU_TYPE_SUBMENU, "Wardriving");
@@ -34,7 +34,7 @@ void GpsMenu::configMenu() {
     options = {
         {"Baudrate", setGpsBaudrateMenu                                 },
         {"GPS Pins", [=]() { setUARTPinsMenu(bruceConfigPins.gps_bus); }},
-        {"Takaisin",     [this]() { optionsMenu(); }                        },
+        {"\034\144\034\053",     [this]() { optionsMenu(); }                        },
     };
 
     loopOptions(options, MENU_TYPE_SUBMENU, "GPS Config");

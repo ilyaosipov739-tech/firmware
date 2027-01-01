@@ -1304,7 +1304,7 @@ void sniffer_setup() {
 
         if (check(SelPress)) { // pressed ok - show menu
             options = {
-                {"Uusi tiedosto",
+                {"\034\146\034\173\034\076\034\056\034\057\034\103",
                  [=]() {
                      sniffer_wait_for_flush(1000);
                      if (sniffer_get_mode() == SnifferMode::Full) {

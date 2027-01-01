@@ -895,7 +895,7 @@ void beaconAttack() {
 
                 fs = nullptr;
                 if (setupSdCard()) {
-                    options.push_back({"SD-kortti", [&]() { fs = &SD; }});
+                    options.push_back({"SD\034\062\034\105\034\074", [&]() { fs = &SD; }});
                 }
                 options.push_back({"LittleFS", [&]() { fs = &LittleFS; }});
                 addOptionToMainMenu();
@@ -930,7 +930,7 @@ void enhancedDeauthMenu() {
         {"Station Deauth (Single)", [=]() { showTargetSelection(); } },
         {"Deauth All Clients",      [=]() { deauthAllMenu(); }       },
         {"Deauth Target List",      [=]() { deauthTargetListMenu(); }},
-        {"Takaisin",                    [=]() { returnToMenu = true; }   },
+        {"\034\144\034\053",                    [=]() { returnToMenu = true; }   },
     };
     addOptionToMainMenu();
     loopOptions(options);

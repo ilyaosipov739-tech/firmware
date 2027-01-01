@@ -44,7 +44,7 @@ void NRF24Menu::configMenu() {
              }}
         );
     }
-    options.push_back({"Takaisin", [this]() { optionsMenu(); }});
+    options.push_back({"\034\144\034\053", [this]() { optionsMenu(); }});
 
     loopOptions(options, MENU_TYPE_SUBMENU, "RF Config", idx);
 }

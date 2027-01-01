@@ -25,7 +25,7 @@ select:
         {"Start Waterfall", [&]() { option = 3; }},
         {"Start Freq.",     [&]() { option = 1; }},
         {"End Freq.",       [&]() { option = 2; }},
-        {"Paavalikko",       [&]() { option = 4; }},
+        {"\034\101\034\057\034\104\034\101\034\075\034\102\034\105",       [&]() { option = 4; }},
     };
     idx = loopOptions(options, idx);
 

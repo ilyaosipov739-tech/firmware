@@ -9,18 +9,18 @@
 
 void FileMenu::optionsMenu() {
     options.clear();
-    if (setupSdCard()) options.push_back({"SD-kortti", [=]() { loopSD(SD); }});
+    if (setupSdCard()) options.push_back({"SD\034\062\034\105\034\074", [=]() { loopSD(SD); }});
     options.push_back({"LittleFS", [=]() { loopSD(LittleFS); }});
     options.push_back({"WebUI", loopOptionsWebUi});
 
 #if !defined(LITE_VERSION)
-    options.push_back({"Yhdista", [=]() {
+    options.push_back({"\034\145\034\165", [=]() {
         std::vector<Option> connectOpts = {
             {"Send File", [=]() { FileSharing().sendFile(); }        },
             {"Recv File", [=]() { FileSharing().receiveFile(); }     },
             {"Send Cmds", [=]() { EspSerialCmd().sendCommands(); }   },
             {"Recv Cmds", [=]() { EspSerialCmd().receiveCommands(); }},
-            {"Takaisin",      [=]() { optionsMenu(); }                   }
+            {"\034\144\034\053",      [=]() { optionsMenu(); }                   }
         };
         loopOptions(connectOpts, MENU_TYPE_SUBMENU, "Connect");
     }});

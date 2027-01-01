@@ -6,7 +6,7 @@
 class OthersMenu : public MenuItemInterface {
 
 public:
-    OthersMenu() : MenuItemInterface("Muut") {}
+    OthersMenu() : MenuItemInterface("\034\046\034\051\034\110") {}
 
     void micMenu();
     void badUsbHidMenu(); // New submenu for BadUSB & HID tools

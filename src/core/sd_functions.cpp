@@ -685,11 +685,11 @@ String loopSD(FS &fs, bool filePicker, const String &allowed_ext, String rootPat
         if (isBack) {
             if (longPressDetected) {
                 options = {
-                    {"Uusi kansio", [=, &fs]() { createFolder(fs, Folder); }},
+                    {"\034\146\034\173\034\076\034\061\034\103\034\067", [=, &fs]() { createFolder(fs, Folder); }},
                 };
-                if (fileToCopy != "") options.push_back({"Liita", [=, &fs]() { pasteFile(fs, Folder); }});
+                if (fileToCopy != "") options.push_back({"\035\041\034\111", [=, &fs]() { pasteFile(fs, Folder); }});
                 options.push_back({"Close Menu", [&]() { yield(); }});
-                options.push_back({"Paavalikko", [&]() { exit = true; }});
+                options.push_back({"\034\101\034\057\034\104\034\101\034\075\034\102\034\105", [&]() { exit = true; }});
                 loopOptions(options);
                 tft.drawRoundRect(5, 5, tftWidth - 10, tftHeight - 10, 5, bruceConfig.priColor);
                 reload = true;
@@ -699,14 +699,14 @@ String loopSD(FS &fs, bool filePicker, const String &allowed_ext, String rootPat
         } else if (isFolder) {
             if (longPressDetected) {
                 options = {
-                    {"Uusi kansio", [=, &fs]() { createFolder(fs, Folder); }},
-                    {"Nimea uudelleen",
+                    {"\034\146\034\173\034\076\034\061\034\103\034\067", [=, &fs]() { createFolder(fs, Folder); }},
+                    {"\034\130\034\124\034\135\034\151",
                      [=, &fs]() {
                          renameFile(fs, Folder + fileList[index].filename, fileList[index].filename);
                      }},
-                    {"Poista", [=, &fs]() { deleteFromSd(fs, Folder + "/" + fileList[index].filename); }},
+                    {"\034\123\035\050", [=, &fs]() { deleteFromSd(fs, Folder + "/" + fileList[index].filename); }},
                     {"Close Menu", [&]() { yield(); }},
-                    {"Paavalikko", [&]() { exit = true; }},
+                    {"\034\101\034\057\034\104\034\101\034\075\034\102\034\105", [&]() { exit = true; }},
                 };
                 loopOptions(options);
                 tft.drawRoundRect(5, 5, tftWidth - 10, tftHeight - 10, 5, bruceConfig.priColor);
@@ -724,14 +724,14 @@ String loopSD(FS &fs, bool filePicker, const String &allowed_ext, String rootPat
             sdOptions.clear(); // its parallel display list too
 
             options = {
-                {"Nayta tiedosto",  [=, &fs]() { viewFile(fs, filepath); }            },
-                {"Tiedoston tiedot",  [=, &fs]() { fileInfo(fs, filepath); }            },
-                {"Nimea uudelleen",     [=, &fs]() { renameFile(fs, filepath, filename); }},
-                {"Kopioi",       [=, &fs]() { copyFile(fs, filepath); }            },
-                {"Poista",     [=, &fs]() { deleteFromSd(fs, filepath); }        },
-                {"Uusi kansio", [=, &fs]() { createFolder(fs, Folder); }          },
+                {"\034\076\034\056\034\057\034\103\034\171\034\162",  [=, &fs]() { viewFile(fs, filepath); }            },
+                {"\034\076\034\056\034\057\034\103\034\143\034\133",  [=, &fs]() { fileInfo(fs, filepath); }            },
+                {"\034\130\034\124\034\135\034\151",     [=, &fs]() { renameFile(fs, filepath, filename); }},
+                {"\034\172\034\120",       [=, &fs]() { copyFile(fs, filepath); }            },
+                {"\034\123\035\050",     [=, &fs]() { deleteFromSd(fs, filepath); }        },
+                {"\034\146\034\173\034\076\034\061\034\103\034\067", [=, &fs]() { createFolder(fs, Folder); }          },
             };
-            if (fileToCopy != "") options.push_back({"Liita", [=, &fs]() { pasteFile(fs, Folder); }});
+            if (fileToCopy != "") options.push_back({"\035\041\034\111", [=, &fs]() { pasteFile(fs, Folder); }});
             if (&fs == &SD)
                 options.push_back({"Copy->LittleFS", [=]() { copyToFs(SD, LittleFS, filepath); }});
             if (&fs == &LittleFS && sdcardMounted)
@@ -862,7 +862,7 @@ String loopSD(FS &fs, bool filePicker, const String &allowed_ext, String rootPat
                                    }});
             }
             options.push_back({"Close Menu", [&]() { yield(); }});
-            options.push_back({"Paavalikko", [&]() { exit = true; }});
+            options.push_back({"\034\101\034\057\034\104\034\101\034\075\034\102\034\105", [&]() { exit = true; }});
             loopOptions(options);
             tft.drawRoundRect(5, 5, tftWidth - 10, tftHeight - 10, 5, bruceConfig.priColor);
             reload = true;

@@ -418,7 +418,7 @@ void IrRead::save_device() {
 
     if (sdCardAvailable && littleFsAvailable) {
         options = {
-            {"SD-kortti",  [&]() { fs = &SD; }      },
+            {"SD\034\062\034\105\034\074",  [&]() { fs = &SD; }      },
             {"LittleFS", [&]() { fs = &LittleFS; }},
         };
 

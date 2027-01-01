@@ -1394,7 +1394,7 @@ void setKeyboardLanguage() {
              bruceConfig.keyboardLang = "QWERTZ";
              bruceConfig.saveFile();
          }                           },
-        {"Takaisin",              []() {}},
+        {"\034\144\034\053",              []() {}},
     };
 
     // Show current selection in the title

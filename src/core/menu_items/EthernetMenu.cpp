@@ -21,7 +21,7 @@ void EthernetMenu::start_ethernet() {
 
 void EthernetMenu::optionsMenu() {
     options = {
-        {"Etsi laitteet",
+        {"\034\155\034\132\034\055\034\154\034\163",
          [this]() {
              start_ethernet();
              if (eth != nullptr) {

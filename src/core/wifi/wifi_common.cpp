@@ -64,7 +64,7 @@ bool _wifiConnect(const String &ssid, int encryption, int32_t channel, const uin
 
         options = {
             {"Retry",  [&]() { retry = true; } },
-            {"Peruuta", [&]() { retry = false; }},
+            {"\034\106\034\156", [&]() { retry = false; }},
         };
         loopOptions(options);
 

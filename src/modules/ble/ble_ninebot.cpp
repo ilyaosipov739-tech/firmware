@@ -72,7 +72,7 @@ buildModelOptions(NimBLERemoteCharacteristic *pTXChar, std::vector<Option> &devi
                                }});
     }
 
-    charOptions.push_back({"Takaisin", [&](void) {
+    charOptions.push_back({"\034\144\034\053", [&](void) {
                                pClient->disconnect();
                                scooterDisconnected = true;
                                delay(CMD_DELAY);
@@ -189,7 +189,7 @@ void BLENinebot::loop() {
 
         bool returnToMenu = false;
         deviceSelection.push_back({"Scan again", [&]() { returnToMenu = false; }});
-        deviceSelection.push_back({"Paavalikko", [&]() { returnToMenu = true; }});
+        deviceSelection.push_back({"\034\101\034\057\034\104\034\101\034\075\034\102\034\105", [&]() { returnToMenu = true; }});
         loopOptions(deviceSelection);
 
         if (returnToMenu) return;

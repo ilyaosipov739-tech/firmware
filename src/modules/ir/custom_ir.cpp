@@ -54,7 +54,7 @@ void selectRecentIrMenu() {
                                selected_code = recent_ircode;
                            }});
     }
-    options.push_back({"Paavalikko", [&]() { exit = true; }});
+    options.push_back({"\034\101\034\057\034\104\034\101\034\075\034\102\034\105", [&]() { exit = true; }});
 
     int idx = 0;
     while (1) {
@@ -721,7 +721,7 @@ bool chooseCmdIrFile(FS *fs, const String &filepath) {
                                }});
         }
     }
-    options.push_back({"Paavalikko", [&]() {
+    options.push_back({"\034\101\034\057\034\104\034\101\034\075\034\102\034\105", [&]() {
                            actionTaken = true;
                            exit = true;
                            goToMainMenu = true;
